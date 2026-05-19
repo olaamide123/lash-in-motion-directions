@@ -1,0 +1,329 @@
+/* shared base for the 3 full-website directions */
+
+html, body { margin: 0; }
+body { font-family: 'Geist', -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
+
+.lim-site {
+  font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-feature-settings: 'ss01', 'cv11';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-size: 15px;
+  line-height: 1.45;
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.lim-site * { box-sizing: border-box; }
+
+/* reusable reel/thumb placeholder.
+   uses repeating linear-gradients so we never hand-draw SVG imagery. */
+.lim-reel,
+.lim-thumb {
+  position: relative;
+  overflow: hidden;
+  background-color: #1c1814;
+  background-image:
+    repeating-linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.03) 0 1px,
+      transparent 1px 14px
+    ),
+    radial-gradient(ellipse at 30% 20%, rgba(255, 255, 255, 0.08), transparent 60%),
+    radial-gradient(ellipse at 70% 80%, rgba(255, 255, 255, 0.05), transparent 60%);
+  isolation: isolate;
+}
+.lim-reel.tone-clay { background-color: #3a2820; }
+.lim-reel.tone-olive { background-color: #2a2e22; }
+.lim-reel.tone-ink { background-color: #0d1014; }
+.lim-reel.tone-paper { background-color: #d9d2c4; background-blend-mode: multiply; }
+.lim-reel.tone-amber { background-color: #2a1f12; }
+.lim-reel.tone-brick { background-color: #3a1d15; }
+.lim-reel.tone-mustard { background-color: #3a2f12; }
+.lim-reel.tone-pine { background-color: #16261f; }
+.lim-reel.tone-navy { background-color: #0e1a28; }
+.lim-reel.tone-bone { background-color: #c8c0b0; background-blend-mode: multiply; }
+
+.lim-reel .grain,
+.lim-thumb .grain {
+  position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
+  background-size: 3px 3px;
+  mix-blend-mode: overlay;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.mono { font-family: 'Geist Mono', 'JetBrains Mono', ui-monospace, monospace; }
+.serif { font-family: 'Instrument Serif', 'Times New Roman', serif; }
+.archivo { font-family: 'Archivo', 'Helvetica Neue', sans-serif; }
+.brico { font-family: 'Bricolage Grotesque', 'Helvetica Neue', sans-serif; }
+
+/* ---------- presenter chrome ---------- */
+.lim-chrome {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: rgba(18, 16, 13, 0.78);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  padding: 6px;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.4);
+  font-family: 'Geist', sans-serif;
+  color: #f0ece2;
+}
+.lim-chrome .lim-label {
+  font-family: 'Geist Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(240, 236, 226, 0.55);
+  padding: 0 18px 0 16px;
+  white-space: nowrap;
+}
+.lim-chrome .lim-tabs {
+  display: flex;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 999px;
+  padding: 4px;
+}
+.lim-chrome .lim-tab {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  color: rgba(240, 236, 226, 0.7);
+  font: inherit;
+  font-size: 13px;
+  letter-spacing: -0.005em;
+  padding: 9px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.18s, background 0.18s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.lim-chrome .lim-tab:hover { color: #f0ece2; }
+.lim-chrome .lim-tab.is-on {
+  background: #f0ece2;
+  color: #14110c;
+}
+.lim-chrome .lim-tab .lim-tab-num {
+  font-family: 'Geist Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  opacity: 0.55;
+}
+.lim-chrome .lim-tab.is-on .lim-tab-num { opacity: 0.65; color: #6b6356; }
+.lim-chrome .lim-divider {
+  width: 1px;
+  height: 22px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 0 6px;
+}
+.lim-chrome .lim-theme {
+  display: flex;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 999px;
+  padding: 4px;
+}
+.lim-chrome .lim-theme button {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  color: rgba(240, 236, 226, 0.65);
+  font: inherit;
+  font-size: 12px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: color 0.18s, background 0.18s;
+}
+.lim-chrome .lim-theme button:hover { color: #f0ece2; }
+.lim-chrome .lim-theme button.is-on { background: #f0ece2; color: #14110c; }
+.lim-chrome .lim-theme button .dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  border: 1px solid rgba(240,236,226,0.55);
+  display: inline-block;
+}
+.lim-chrome .lim-theme button.is-on .dot { border-color: #14110c; }
+.lim-chrome .lim-theme .dot.dot-light { background: #f0ece2; }
+.lim-chrome .lim-theme .dot.dot-dark  { background: #14110c; }
+
+/* fade between directions */
+.lim-site { animation: limFade 0.5s ease both; }
+@keyframes limFade {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Responsive layer ─────────────────────────────────────────────────────
+   The 3 directions render with inline styles (React).
+   We use !important overrides at common breakpoints so the prototype scales
+   gracefully across desktop, tablet, and mobile without rewriting markup. */
+
+/* Tablet & below ------------------------------------------------------- */
+@media (max-width: 1100px) {
+  .lim-site section,
+  .lim-site footer,
+  .lim-site > div > div[style*="padding"][style*="grid-template-columns"] {
+    padding-left: 40px !important;
+    padding-right: 40px !important;
+  }
+  .lim-site h1 { font-size: clamp(56px, 10vw, 112px) !important; line-height: 0.96 !important; }
+  .lim-site h2 { font-size: clamp(40px, 8vw, 84px) !important; line-height: 1 !important; }
+  .lim-site h3 { font-size: clamp(22px, 4vw, 34px) !important; }
+  .lim-site [style*="grid-template-columns: 1fr 1fr"],
+  .lim-site [style*="grid-template-columns:1fr 1fr"],
+  .lim-site [style*="grid-template-columns: 1.1fr 1fr"],
+  .lim-site [style*="grid-template-columns: 1fr 1.1fr"],
+  .lim-site [style*="grid-template-columns: 1.2fr 1fr"],
+  .lim-site [style*="grid-template-columns: 1fr 1.2fr"],
+  .lim-site [style*="grid-template-columns: 1.4fr 1fr"],
+  .lim-site [style*="grid-template-columns: 1fr 1.4fr"],
+  .lim-site [style*="grid-template-columns: 1fr 1.6fr"],
+  .lim-site [style*="grid-template-columns: 1fr 2fr"],
+  .lim-site [style*="grid-template-columns: 2fr 1fr"] {
+    grid-template-columns: 1fr !important;
+    gap: 32px !important;
+  }
+  .lim-site [style*="grid-template-columns: 220px 1fr auto"],
+  .lim-site [style*="grid-template-columns: 1fr auto 1fr"] {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+    text-align: left;
+  }
+  .lim-site [style*="grid-template-columns: repeat(4"] {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 24px !important;
+  }
+  .lim-site [style*="grid-template-columns: 320px 1fr 320px"],
+  .lim-site [style*="grid-template-columns: 200px 1.4fr 1fr"],
+  .lim-site [style*="grid-template-columns: 220px 1fr 360px"] {
+    grid-template-columns: 1fr !important;
+    gap: 32px !important;
+  }
+  .lim-site [style*="grid-template-columns: 120px 1fr 220px"] {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+  }
+  /* Bauhaus 12-col grid -> stack */
+  .lim-site [style*="grid-template-columns: repeat(12"] {
+    grid-template-columns: 1fr !important;
+  }
+  .lim-site [style*="grid-column:"] { grid-column: 1 / -1 !important; }
+  /* D3 capabilities table */
+  .lim-site [style*="grid-template-columns: 60px 240px 1fr 80px"] {
+    grid-template-columns: 36px 1fr !important;
+    row-gap: 6px !important;
+  }
+  /* D3 third case compact */
+  .lim-site [style*="grid-template-columns: 120px 280px 1fr 200px"] {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+  /* Negative top offsets in Bauhaus work grid get neutralized */
+  .lim-site [style*="margin-top:"][style*="grid-column"] { margin-top: 0 !important; }
+}
+
+/* Tablet narrow -------------------------------------------------------- */
+@media (max-width: 820px) {
+  .lim-site section,
+  .lim-site footer,
+  .lim-site > div > div[style*="padding"] {
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+    padding-top: 56px !important;
+    padding-bottom: 56px !important;
+  }
+  .lim-site h1 { font-size: clamp(44px, 11vw, 84px) !important; }
+  .lim-site h2 { font-size: clamp(32px, 9vw, 60px) !important; }
+  .lim-site [style*="grid-template-columns: repeat(3"],
+  .lim-site [style*="grid-template-columns: 1fr 1fr 1fr"],
+  .lim-site [style*="grid-template-columns: 1fr 1fr 1fr 1fr"] {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 20px !important;
+  }
+  /* Hero D3 fixed height */
+  .lim-site section[style*="height: 980"] { height: auto !important; min-height: 80vh !important; padding-bottom: 80px !important; }
+  /* Big footer/contact headings */
+  .lim-site h2[style*="font-size: 200"],
+  .lim-site h2[style*="font-size: 168"],
+  .lim-site h2[style*="font-size: 160"] {
+    font-size: clamp(48px, 14vw, 96px) !important;
+    line-height: 0.96 !important;
+  }
+  /* Chrome selector becomes scrollable */
+  .lim-chrome { left: 12px !important; right: 12px !important; transform: none !important; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 8px; bottom: 12px !important; }
+  .lim-chrome .lim-label { display: none; }
+  .lim-chrome .lim-tab { padding: 7px 12px; font-size: 12px; }
+  .lim-chrome .lim-divider { display: none; }
+}
+
+/* Mobile -------------------------------------------------------------- */
+@media (max-width: 560px) {
+  .lim-site section,
+  .lim-site footer { padding-left: 18px !important; padding-right: 18px !important; padding-top: 48px !important; padding-bottom: 48px !important; }
+  .lim-site h1 { font-size: clamp(40px, 12vw, 64px) !important; }
+  .lim-site h2 { font-size: clamp(28px, 10vw, 48px) !important; }
+  .lim-site h3 { font-size: clamp(20px, 6vw, 28px) !important; }
+  .lim-site [style*="grid-template-columns: repeat(2"],
+  .lim-site [style*="grid-template-columns: 1fr 1fr"] {
+    grid-template-columns: 1fr !important;
+  }
+  /* Hero metas wrap */
+  .lim-site [style*="display: flex"][style*="gap: 48"],
+  .lim-site [style*="display: flex"][style*="gap: 40"] {
+    flex-wrap: wrap !important;
+    gap: 18px !important;
+  }
+  /* Nav overlays */
+  .lim-site nav { gap: 16px !important; flex-wrap: wrap; justify-content: center; }
+  /* big oversized type guarded */
+  .lim-site h1[style*="font-size: 168"],
+  .lim-site h1[style*="font-size: 152"],
+  .lim-site h1[style*="font-size: 132"] {
+    font-size: clamp(40px, 13vw, 72px) !important;
+  }
+  /* huge inline circles */
+  .lim-site span[style*="width: 96px"][style*="height: 96px"],
+  .lim-site span[style*="width: 120px"][style*="height: 120px"] {
+    width: 48px !important; height: 48px !important;
+  }
+  /* Bauhaus 12-col header strip -> hide minor cells */
+  .lim-site [style*="grid-template-columns: repeat(12"] > div:nth-child(n+5) { display: none; }
+  /* CTA buttons stack */
+  .lim-site a[style*="padding: 14px 22px"],
+  .lim-site a[style*="padding: 16px 24px"],
+  .lim-site a[style*="padding: 16px 26px"] { display: inline-block; }
+  /* Force absolute hero captions inside reels to stay readable */
+  .lim-reel [style*="font-size: 56"],
+  .lim-reel [style*="font-size: 48"],
+  .lim-reel [style*="font-size: 44"],
+  .lim-reel [style*="font-size: 36"] {
+    font-size: clamp(20px, 6vw, 32px) !important;
+  }
+}
+
+/* Make sure inline pixel paddings on nav containers do not break on small viewports */
+@media (max-width: 1100px) {
+  .lim-site > div:first-child > div[style*="padding: 32px 80px 0"],
+  .lim-site > div > div[style*="padding: '18px 56px'"],
+  .lim-site > section[style*="padding: '28px 64px'"] {
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+  }
+}
+

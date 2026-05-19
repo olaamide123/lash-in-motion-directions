@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//private/tmp/**)",
+      "Bash(cp \"/Users/apple/.claude/projects/-Users-apple-Documents-Lash-Motion/d0dafefc-a139-4fd9-9511-17b89a0469e7/tool-results/webfetch-1779200228960-j66dho.bin\" design.bin)",
+      "Bash(mkdir -p design)",
+      "Bash(tar -tzf design.bin)",
+      "Bash(gunzip -c design.bin)",
+      "Bash(tar -xzf design.bin)"
+    ]
+  }
+}

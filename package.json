@@ -1,0 +1,10 @@
+{
+  "name": "lash-in-motion-directions",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lash in Motion — three homepage directions (Editorial, Bauhaus, Cinematic) with light/dark themes.",
+  "scripts": {
+    "dev": "npx --yes serve@latest -p 5173 .",
+    "start": "npx --yes serve@latest -p 5173 ."
+  }
+}
